@@ -341,7 +341,7 @@ def filter_inputs_structure(
     # Check if existing predictions are found (only top-level prediction folders)
     pred_dir = outdir / "predictions"
     if pred_dir.exists():
-        existing = {d.name for d in pred_dir.iterdir() if d.is_dir()}
+        existing = {d.name for d in pred_dir.iterdir() if d.is_dir() and any(d.iterdir())}
     else:
         existing = set()
 
